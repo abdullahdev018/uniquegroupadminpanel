@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unique Properties — Admin Panel</title>
+<link rel="icon" type="image/x-icon" href="favicon/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+<link rel="manifest" href="favicon/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-card glass">
+    <div class="login-logo">
+      <img src="favicon/android-chrome-192x192.png" alt="Unique Properties" class="brand-img" />
+      <h1>Unique <span>Properties</span></h1>
+    </div>
+    <p class="login-sub">Admin Control Panel</p>
+    <form id="loginForm" class="login-form">
+      <div class="field">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" id="loginEmail" placeholder="admin@unique.com" value="admin@unique.com" required />
+      </div>
+      <div class="field">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="••••••••" value="admin123" required />
+      </div>
+      <div class="login-row">
+        <label class="check"><input type="checkbox" checked /> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-gold">
+        <span>Sign In to Dashboard</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </form>
+    <p class="login-foot">© 2026 Unique Properties — Lahore, Pakistan</p>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <img src="favicon/android-chrome-192x192.png" alt="Unique Properties" class="brand-icon-img" />
+      <div class="brand-text">
+        <h2>Unique</h2>
+        <span>Properties</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <nav class="nav">
+      <p class="nav-label">Main</p>
+      <a class="nav-item active" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+      <a class="nav-item" data-page="properties"><i class="fa-solid fa-building"></i><span>Properties</span><em>248</em></a>
+      <a class="nav-item" data-page="add-property"><i class="fa-solid fa-plus"></i><span>Add Property</span></a>
+      <a class="nav-item" data-page="agents"><i class="fa-solid fa-users"></i><span>Agents</span></a>
+
+      <p class="nav-label">Marketing</p>
+      <a class="nav-item" data-page="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+
+      <p class="nav-label">System</p>
+      <a class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+      <a class="nav-item" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+    </nav>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar glass">
+      <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search properties, leads, agents..." />
+        <span class="kbd">⌘K</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" title="Toggle theme" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+        <button class="icon-btn" title="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="dot"></span>
+        </button>
+        <div class="profile">
+          <img src="https://i.pravatar.cc/80?img=12" alt="" />
+          <div class="profile-info">
+            <strong>Ahmad Khan</strong>
+            <small>Super Admin</small>
+          </div>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <section class="content">
+
+      <!-- DASHBOARD PAGE -->
+      <div class="page active" data-page="dashboard">
+        <div class="page-head">
+          <div>
+            <h1>Welcome back, Ahmad <span class="wave">👋</span></h1>
+            <p class="muted">Here's what's happening with your properties today.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn-ghost"><i class="fa-solid fa-download"></i> Export</button>
+            <button class="btn-gold" onclick="goTo('add-property')"><i class="fa-solid fa-plus"></i> Add Property</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat glass">
+            <div class="stat-icon gold"><i class="fa-solid fa-building"></i></div>
+            <div>
+              <p>Total Properties</p>
+              <h2 data-count="248">0</h2>
+              <small class="up"><i class="fa-solid fa-arrow-up"></i> 12.5% this month</small>
+            </div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <p>Active Listings</p>
+              <h2 data-count="184">0</h2>
+              <small class="up"><i class="fa-solid fa-arrow-up"></i> 8.2%</small>
+            </div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon purple"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <p>Featured</p>
+              <h2 data-count="42">0</h2>
+              <small class="up"><i class="fa-solid fa-arrow-up"></i> 3 new</small>
+            </div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon orange"><i class="fa-regular fa-eye"></i></div>
+            <div>
+              <p>Monthly Views</p>
+              <h2 data-count="48230">0</h2>
+              <small class="up"><i class="fa-solid fa-arrow-up"></i> 15.3%</small>
+            </div>
+          </div>
+          <div class="stat glass">
+            <div class="stat-icon pink"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <p>Total Agents</p>
+              <h2 data-count="18">0</h2>
+              <small class="muted">2 pending</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass card">
+            <div class="card-head">
+              <h3>Revenue Overview</h3>
+              <div class="tabs">
+                <button class="tab active">Month</button>
+                <button class="tab">Quarter</button>
+                <button class="tab">Year</button>
+              </div>
+            </div>
+            <div class="dash-chart-wrap"><canvas id="revenueChart"></canvas></div>
+          </div>
+          <div class="glass card">
+            <div class="card-head">
+              <h3>Property Types</h3>
+              <button class="link-gold">View all</button>
+            </div>
+            <div class="dash-chart-wrap"><canvas id="typeChart"></canvas></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="glass card">
+            <div class="card-head">
+              <h3>Recent Properties</h3>
+              <button class="link-gold" onclick="goTo('properties')">View all <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <table class="table">
+              <thead>
+                <tr><th>Property</th><th>City</th><th>Price</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="cell-property">
+                      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=120&q=80" />
+                      <div><strong>Luxury Villa DHA Phase 6</strong><small>10 Marla</small></div>
+                    </div>
+                  </td>
+                  <td>Lahore</td>
+                  <td class="price">Rs 4.5 Cr</td>
+                  <td><span class="badge green">Active</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-property">
+                      <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=120&q=80" />
+                      <div><strong>Modern Apartment Bahria</strong><small>2 Bed</small></div>
+                    </div>
+                  </td>
+                  <td>Lahore</td>
+                  <td class="price">Rs 1.8 Cr</td>
+                  <td><span class="badge gold">Featured</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-property">
+                      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=120&q=80" />
+                      <div><strong>Commercial Plaza Gulberg</strong><small>20 Marla</small></div>
+                    </div>
+                  </td>
+                  <td>Lahore</td>
+                  <td class="price">Rs 12 Cr</td>
+                  <td><span class="badge yellow">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cell-property">
+                      <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=120&q=80" />
+                      <div><strong>Garden House Model Town</strong><small>1 Kanal</small></div>
+                    </div>
+                  </td>
+                  <td>Lahore</td>
+                  <td class="price">Rs 8.5 Cr</td>
+                  <td><span class="badge gray">Sold</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PROPERTIES PAGE -->
+      <div class="page" data-page="properties">
+        <div class="page-head">
+          <div>
+            <h1>Properties</h1>
+            <p class="muted">Manage all your property listings.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn-ghost"><i class="fa-solid fa-filter"></i> Filters</button>
+            <button class="btn-gold" onclick="goTo('add-property')"><i class="fa-solid fa-plus"></i> Add Property</button>
+          </div>
+        </div>
+
+        <div class="filter-bar glass">
+          <div class="search small">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input placeholder="Search properties..." />
+          </div>
+          <select><option>All Cities</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option></select>
+          <select><option>All Types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Commercial</option></select>
+          <select><option>Any Price</option><option>Under 1 Cr</option><option>1–5 Cr</option><option>5+ Cr</option></select>
+          <select><option>All Status</option><option>Active</option><option>Pending</option><option>Sold</option><option>Featured</option></select>
+        </div>
+
+        <div class="property-grid" id="propertyGrid"></div>
+      </div>
+
+      <!-- ADD PROPERTY PAGE -->
+      <div class="page" data-page="add-property">
+        <div class="page-head">
+          <div>
+            <h1>Add New Property</h1>
+            <p class="muted">Create a new listing with all the details.</p>
+          </div>
+        </div>
+
+        <form class="form-grid" onsubmit="submitProperty(event)">
+          <div class="glass card form-section">
+            <h3>Basic Information</h3>
+            <div class="field-row">
+              <label>Property Title
+                <input type="text" placeholder="e.g. Luxury Villa in DHA Phase 6" required />
+              </label>
+            </div>
+            <div class="field-row">
+              <label>Description
+                <textarea rows="4" placeholder="Detailed description..."></textarea>
+              </label>
+            </div>
+            <div class="field-grid-2">
+              <label>Property Type
+                <select><option>House</option><option>Apartment</option><option>Plot</option><option>Commercial</option><option>Farm House</option></select>
+              </label>
+              <label>Status
+                <select><option>Active</option><option>Pending</option><option>Sold</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass card form-section">
+            <h3>Location & Size</h3>
+            <div class="field-grid-2">
+              <label>City
+                <select><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option></select>
+              </label>
+              <label>Area / Society
+                <input placeholder="e.g. DHA Phase 6" />
+              </label>
+            </div>
+            <div class="field-grid-3">
+              <label>Marla / Kanal
+                <input placeholder="10 Marla" />
+              </label>
+              <label>Bedrooms
+                <input type="number" value="3" min="0" />
+              </label>
+              <label>Bathrooms
+                <input type="number" value="2" min="0" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label>Map Location (Google Maps URL)
+                <input placeholder="https://maps.google.com/..." />
+              </label>
+            </div>
+          </div>
+
+          <div class="glass card form-section">
+            <h3>Pricing</h3>
+            <div class="field-grid-2">
+              <label>Price (PKR)
+                <input type="text" placeholder="45,000,000" />
+              </label>
+              <label>Listing Type
+                <select><option>For Sale</option><option>For Rent</option></select>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label class="switch"><input type="checkbox" checked /><span></span>Mark as Featured</label>
+              <label class="switch"><input type="checkbox" /><span></span>Show on Homepage</label>
+              <label class="switch"><input type="checkbox" /><span></span>Premium Listing</label>
+            </div>
+          </div>
+
+          <div class="glass card form-section">
+            <h3>Images</h3>
+            <div class="uploader" id="uploader">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p><strong>Drag & drop</strong> images here or <span class="link-gold">browse</span></p>
+              <small>PNG, JPG up to 10MB. You can add multiple.</small>
+              <input type="file" multiple accept="image/*" id="imgInput" hidden />
+            </div>
+            <div class="img-previews" id="imgPreviews"></div>
+          </div>
+
+          <div class="glass card form-section">
+            <h3>Agent</h3>
+            <div class="field-grid-2">
+              <label>Assigned Agent
+                <select>
+                  <option>Ahmad Khan — Senior Agent</option>
+                  <option>Sara Mahmood — Agent</option>
+                  <option>Imran Sheikh — Agent</option>
+                </select>
+              </label>
+              <label>Agent Contact
+                <input placeholder="+92 300 1234567" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost">Save as Draft</button>
+            <button type="submit" class="btn-gold"><i class="fa-solid fa-check"></i> Publish Property</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- AGENTS PAGE -->
+      <div class="page" data-page="agents">
+        <div class="page-head">
+          <div><h1>Agents</h1><p class="muted">Manage your sales team.</p></div>
+          <div class="page-actions">
+            <button class="btn-gold" onclick="openAgentModal()"><i class="fa-solid fa-user-plus"></i> Add Agent</button>
+          </div>
+        </div>
+        <div class="agent-grid" id="agentGrid"></div>
+      </div>
+
+      <!-- ANALYTICS PAGE -->
+      <div class="page" data-page="analytics">
+        <div class="page-head">
+          <div><h1>Analytics</h1><p class="muted">Performance insights & traffic.</p></div>
+          <div class="page-actions">
+            <select class="btn-ghost"><option>Last 30 days</option><option>Last 7 days</option><option>This year</option></select>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat glass"><div class="stat-icon gold"><i class="fa-solid fa-eye"></i></div><div><p>Total Views</p><h2 data-count="148230">0</h2><small class="up">↑ 18.5%</small></div></div>
+          <div class="stat glass"><div class="stat-icon green"><i class="fa-solid fa-percent"></i></div><div><p>Conversion</p><h2>4.8%</h2><small class="up">↑ 0.6%</small></div></div>
+          <div class="stat glass"><div class="stat-icon purple"><i class="fa-solid fa-clock"></i></div><div><p>Avg. Session</p><h2>3m 42s</h2><small class="up">↑ 12s</small></div></div>
+          <div class="stat glass"><div class="stat-icon blue"><i class="fa-solid fa-mobile-screen"></i></div><div><p>Mobile Traffic</p><h2>68%</h2><small class="up">↑ 4%</small></div></div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="glass card chart-card">
+            <div class="card-head">
+              <h3>Traffic Overview</h3>
+              <button class="zoom-btn" onclick="zoomChart('trafficChart','Traffic Overview')" title="Zoom">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+            <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+            <p class="chart-cap">Daily visitors & leads — past 7 days</p>
+          </div>
+          <div class="glass card chart-card">
+            <div class="card-head">
+              <h3>Top Searched Cities</h3>
+              <button class="zoom-btn" onclick="zoomChart('cityChart','Top Searched Cities')" title="Zoom">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+            <div class="chart-wrap"><canvas id="cityChart"></canvas></div>
+            <p class="chart-cap">Most searched cities by users</p>
+          </div>
+          <div class="glass card chart-card">
+            <div class="card-head">
+              <h3>Property Type Split</h3>
+              <button class="zoom-btn" onclick="zoomChart('typeSplitChart','Property Type Split')" title="Zoom">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+            <div class="chart-wrap"><canvas id="typeSplitChart"></canvas></div>
+            <p class="chart-cap">Breakdown by listing category</p>
+          </div>
+          <div class="glass card chart-card">
+            <div class="card-head">
+              <h3>Lead Conversion</h3>
+              <button class="zoom-btn" onclick="zoomChart('conversionChart','Lead Conversion')" title="Zoom">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+            <div class="chart-wrap"><canvas id="conversionChart"></canvas></div>
+            <p class="chart-cap">Inquiries vs. conversions per month</p>
+          </div>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head"><h3>Most Viewed Properties</h3></div>
+          <table class="table">
+            <thead><tr><th>#</th><th>Property</th><th>City</th><th>Views</th><th>Leads</th><th>Trend</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Luxury Villa DHA Phase 6</td><td>Lahore</td><td>12,420</td><td>48</td><td class="up">↑ 24%</td></tr>
+              <tr><td>2</td><td>Modern Apartment Bahria</td><td>Lahore</td><td>9,810</td><td>32</td><td class="up">↑ 18%</td></tr>
+              <tr><td>3</td><td>Commercial Plaza Gulberg</td><td>Lahore</td><td>7,650</td><td>21</td><td class="up">↑ 12%</td></tr>
+              <tr><td>4</td><td>Garden House Model Town</td><td>Lahore</td><td>6,420</td><td>19</td><td class="down">↓ 3%</td></tr>
+              <tr><td>5</td><td>Penthouse Emaar</td><td>Karachi</td><td>5,890</td><td>15</td><td class="up">↑ 8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="page" data-page="settings">
+        <div class="page-head">
+          <div><h1>Settings</h1><p class="muted">Manage your account & preferences.</p></div>
+        </div>
+
+        <div class="settings-tabs" id="settingsTabs">
+          <button class="tab active" data-tab="profile"><i class="fa-regular fa-user"></i> Profile</button>
+          <button class="tab" data-tab="security"><i class="fa-solid fa-shield-halved"></i> Security</button>
+          <button class="tab" data-tab="notifications"><i class="fa-regular fa-bell"></i> Notifications</button>
+          <button class="tab" data-tab="integrations"><i class="fa-solid fa-plug"></i> Integrations</button>
+          <button class="tab" data-tab="billing"><i class="fa-regular fa-credit-card"></i> Billing</button>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div class="settings-pane active" data-tab="profile">
+          <div class="glass card">
+            <h3>Profile Information</h3>
+            <div class="profile-edit">
+              <img id="settingsAvatar" src="https://i.pravatar.cc/120?img=12" />
+              <div>
+                <button type="button" class="btn-ghost" onclick="document.getElementById('avatarUpload').click()">
+                  <i class="fa-solid fa-camera"></i> Change Photo
+                </button>
+                <input type="file" id="avatarUpload" accept="image/*" hidden />
+                <p class="muted" style="margin-top:8px;font-size:12px">JPG or PNG. Max 2MB.</p>
+              </div>
+            </div>
+            <form id="profileForm" onsubmit="saveProfile(event)">
+              <div class="field-grid-2">
+                <label>Full Name<input id="profileName" value="Ahmad Khan" required /></label>
+                <label>Email<input type="email" id="profileEmail" value="admin@unique.com" required /></label>
+                <label>Phone<input id="profilePhone" value="+92 300 1234567" /></label>
+                <label>Role<input value="Super Admin" disabled /></label>
+              </div>
+              <div class="field-row" style="margin-top:14px">
+                <label>Bio
+                  <textarea id="profileBio" rows="3" placeholder="A short description...">Real estate professional with 10+ years in Lahore property market.</textarea>
+                </label>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:18px;justify-content:flex-end">
+                <button type="button" class="btn-ghost" onclick="resetProfile()">Reset</button>
+                <button type="submit" class="btn-gold"><i class="fa-solid fa-check"></i> Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECURITY TAB -->
+        <div class="settings-pane" data-tab="security">
+          <div class="glass card">
+            <h3>Change Password</h3>
+            <form id="passwordForm" onsubmit="savePassword(event)">
+              <div class="field-grid-2">
+                <label>Current Password<input type="password" id="curPass" required /></label>
+                <label>&nbsp;<span></span></label>
+                <label>New Password<input type="password" id="newPass" minlength="6" required /></label>
+                <label>Confirm New Password<input type="password" id="confPass" minlength="6" required /></label>
+              </div>
+              <p class="pwd-strength" id="pwdStrength">Password strength: <span>—</span></p>
+              <div style="display:flex;justify-content:flex-end;margin-top:14px">
+                <button type="submit" class="btn-gold"><i class="fa-solid fa-key"></i> Update Password</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass card" style="margin-top:16px">
+            <h3>Two-Factor Authentication</h3>
+            <div class="toggle-row vertical">
+              <label class="switch"><input type="checkbox" id="set-2fa" /><span></span>Enable 2FA (Google Authenticator)</label>
+              <label class="switch"><input type="checkbox" id="set-loginAlert" checked /><span></span>Email me on new login from unknown device</label>
+              <label class="switch"><input type="checkbox" id="set-sessionLock" /><span></span>Auto-lock session after 15 minutes of inactivity</label>
+            </div>
+          </div>
+
+          <div class="glass card" style="margin-top:16px">
+            <h3>Active Sessions</h3>
+            <ul class="session-list">
+              <li>
+                <i class="fa-solid fa-desktop"></i>
+                <div><strong>MacBook Pro — Safari</strong><small>Lahore, Pakistan · Active now</small></div>
+                <span class="badge green">Current</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-mobile-screen"></i>
+                <div><strong>iPhone 15 — Mobile Safari</strong><small>Lahore, Pakistan · 2 hours ago</small></div>
+                <button class="btn-ghost btn-small" onclick="revokeSession(this)">Revoke</button>
+              </li>
+              <li>
+                <i class="fa-solid fa-laptop"></i>
+                <div><strong>Windows — Chrome</strong><small>Karachi, Pakistan · 3 days ago</small></div>
+                <button class="btn-ghost btn-small" onclick="revokeSession(this)">Revoke</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS TAB -->
+        <div class="settings-pane" data-tab="notifications">
+          <div class="glass card">
+            <h3>Email Notifications</h3>
+            <div class="toggle-row vertical">
+              <label class="switch"><input type="checkbox" id="set-notifLead" checked /><span></span>New lead inquiries</label>
+              <label class="switch"><input type="checkbox" id="set-notifProperty" checked /><span></span>New property submissions for approval</label>
+              <label class="switch"><input type="checkbox" id="set-notifAgent" /><span></span>Agent activity updates</label>
+              <label class="switch"><input type="checkbox" id="set-notifReport" checked /><span></span>Weekly performance reports</label>
+              <label class="switch"><input type="checkbox" id="set-notifMarketing" /><span></span>Marketing & product updates</label>
+            </div>
+          </div>
+
+          <div class="glass card" style="margin-top:16px">
+            <h3>SMS & Push</h3>
+            <div class="toggle-row vertical">
+              <label class="switch"><input type="checkbox" id="set-sms" /><span></span>SMS alerts for urgent leads</label>
+              <label class="switch"><input type="checkbox" id="set-push" checked /><span></span>Browser push notifications</label>
+              <label class="switch"><input type="checkbox" id="set-whatsappNotif" checked /><span></span>WhatsApp lead notifications</label>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+            <button class="btn-gold" onclick="savePrefs('notifications')"><i class="fa-solid fa-check"></i> Save Preferences</button>
+          </div>
+        </div>
+
+        <!-- INTEGRATIONS TAB -->
+        <div class="settings-pane" data-tab="integrations">
+          <div class="integration-grid">
+            <div class="integration-card glass">
+              <div class="int-head">
+                <i class="fa-brands fa-whatsapp" style="color:#25D366"></i>
+                <div><h4>WhatsApp</h4><small>Quick lead contact via wa.me</small></div>
+                <label class="switch"><input type="checkbox" id="set-intWhatsapp" checked /><span></span></label>
+              </div>
+            </div>
+            <div class="integration-card glass">
+              <div class="int-head">
+                <i class="fa-solid fa-map-location-dot" style="color:#4285F4"></i>
+                <div><h4>Google Maps</h4><small>Property location maps</small></div>
+                <label class="switch"><input type="checkbox" id="set-intMaps" checked /><span></span></label>
+              </div>
+            </div>
+            <div class="integration-card glass">
+              <div class="int-head">
+                <i class="fa-solid fa-fire" style="color:#FFA000"></i>
+                <div><h4>Firebase</h4><small>Database, auth & storage</small></div>
+                <label class="switch"><input type="checkbox" id="set-intFirebase" checked /><span></span></label>
+              </div>
+            </div>
+            <div class="integration-card glass">
+              <div class="int-head">
+                <i class="fa-solid fa-robot" style="color:#d4af37"></i>
+                <div><h4>AI Smart Search</h4><small>Natural language property search</small></div>
+                <label class="switch"><input type="checkbox" id="set-intAI" /><span></span></label>
+              </div>
+            </div>
+            <div class="integration-card glass">
+              <div class="int-head">
+                <i class="fa-brands fa-stripe-s" style="color:#635bff"></i>
+                <div><h4>Stripe</h4><small>Payment processing for premium ads</small></div>
+                <label class="switch"><input type="checkbox" id="set-intStripe" /><span></span></label>
+              </div>
+            </div>
+            <div class="integration-card glass">
+              <div class="int-head">
+                <i class="fa-brands fa-google" style="color:#EA4335"></i>
+                <div><h4>Google Analytics</h4><small>Site traffic & user analytics</small></div>
+                <label class="switch"><input type="checkbox" id="set-intGA" checked /><span></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass card" style="margin-top:16px">
+            <h3>Appearance</h3>
+            <div class="toggle-row vertical">
+              <label class="switch"><input type="checkbox" id="set-darkMode" checked /><span></span>Dark Mode</label>
+              <label class="switch"><input type="checkbox" id="set-approval" checked /><span></span>Property Approval Workflow</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING TAB -->
+        <div class="settings-pane" data-tab="billing">
+          <div class="billing-grid">
+            <div class="glass card plan-card">
+              <span class="plan-badge">Current Plan</span>
+              <h2>Professional</h2>
+              <p class="plan-price">Rs 12,000<small>/month</small></p>
+              <ul class="plan-feats">
+                <li><i class="fa-solid fa-check"></i> Unlimited property listings</li>
+                <li><i class="fa-solid fa-check"></i> Up to 25 agents</li>
+                <li><i class="fa-solid fa-check"></i> Advanced analytics</li>
+                <li><i class="fa-solid fa-check"></i> WhatsApp & Maps integration</li>
+                <li><i class="fa-solid fa-check"></i> Priority support</li>
+              </ul>
+              <button class="btn-ghost" onclick="toast('Plan management coming soon!','fa-info-circle')">Manage Plan</button>
+            </div>
+
+            <div class="glass card">
+              <h3>Payment Method</h3>
+              <div class="pay-method">
+                <i class="fa-brands fa-cc-visa"></i>
+                <div><strong>Visa ending in 4242</strong><small>Expires 09/27</small></div>
+                <button class="btn-ghost btn-small">Edit</button>
+              </div>
+              <div class="pay-method" style="margin-top:10px">
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <div><strong>Mastercard ending in 8821</strong><small>Expires 03/26</small></div>
+                <button class="btn-ghost btn-small">Edit</button>
+              </div>
+              <button class="btn-gold" style="margin-top:14px;width:100%" onclick="toast('Add card form coming soon','fa-plus')">
+                <i class="fa-solid fa-plus"></i> Add Payment Method
+              </button>
+            </div>
+          </div>
+
+          <div class="glass card" style="margin-top:16px">
+            <h3>Billing History</h3>
+            <table class="table">
+              <thead><tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>INV-2026-005</td><td>May 1, 2026</td><td class="price">Rs 12,000</td><td><span class="badge green">Paid</span></td><td><button class="btn-ghost btn-small"><i class="fa-solid fa-download"></i></button></td></tr>
+                <tr><td>INV-2026-004</td><td>Apr 1, 2026</td><td class="price">Rs 12,000</td><td><span class="badge green">Paid</span></td><td><button class="btn-ghost btn-small"><i class="fa-solid fa-download"></i></button></td></tr>
+                <tr><td>INV-2026-003</td><td>Mar 1, 2026</td><td class="price">Rs 12,000</td><td><span class="badge green">Paid</span></td><td><button class="btn-ghost btn-small"><i class="fa-solid fa-download"></i></button></td></tr>
+                <tr><td>INV-2026-002</td><td>Feb 1, 2026</td><td class="price">Rs 12,000</td><td><span class="badge green">Paid</span></td><td><button class="btn-ghost btn-small"><i class="fa-solid fa-download"></i></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="glass card danger-zone" style="margin-top:16px">
+            <h3>Danger Zone</h3>
+            <p class="muted" style="margin-bottom:14px">These actions cannot be undone.</p>
+            <button class="btn-danger" onclick="confirmDelete()"><i class="fa-solid fa-trash"></i> Delete My Account</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- CHART ZOOM MODAL -->
+<div id="chartModal" class="chart-modal hidden">
+  <div class="chart-modal-card glass">
+    <div class="chart-modal-head">
+      <h3 id="chartModalTitle">Chart</h3>
+      <button class="icon-btn" onclick="closeChartZoom()" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chart-modal-body"><canvas id="zoomedChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ADD AGENT MODAL -->
+<div id="agentModal" class="modal hidden">
+  <div class="modal-card glass agent-modal-card">
+    <button class="agent-modal-close" onclick="closeAgentModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="agent-modal-head">
+      <div class="agent-avatar-preview">
+        <img id="agentAvatarPreview" src="https://i.pravatar.cc/200?img=1" alt="" />
+      </div>
+      <h3>Add New Agent</h3>
+      <p>Fill in the details to add a team member.</p>
+    </div>
+    <form id="agentForm" class="agent-form" onsubmit="submitAgent(event)">
+      <div class="field-grid-2">
+        <label>Full Name
+          <input type="text" id="agentName" placeholder="e.g. Ali Raza" required />
+        </label>
+        <label>Role
+          <select id="agentRole">
+            <option>Agent</option>
+            <option>Senior Agent</option>
+            <option>Team Lead</option>
+            <option>Manager</option>
+          </select>
+        </label>
+      </div>
+      <div class="field-grid-2">
+        <label>Email
+          <input type="email" id="agentEmail" placeholder="agent@unique.com" required />
+        </label>
+        <label>Phone
+          <input type="tel" id="agentPhone" placeholder="+92 300 1234567" />
+        </label>
+      </div>
+      <label>Avatar
+        <div class="avatar-picker" id="avatarPicker"></div>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeAgentModal()">Cancel</button>
+        <button type="submit" class="btn-gold"><i class="fa-solid fa-user-plus"></i> Add Agent</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card glass">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h3 id="modalTitle">Are you sure?</h3>
+    <p id="modalText">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn-danger" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
